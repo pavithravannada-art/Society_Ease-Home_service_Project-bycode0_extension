@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "SocietyEase API",
+    "description": "Smoke-test the SocietyEase auth, service, booking, gate-pass, notice, and dashboard APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "bookingId", "value": "" },
+    { "key": "gatePassCode", "value": "000000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register resident",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sample Resident\",\n  \"email\": \"resident@example.com\",\n  \"password\": \"replace-with-a-secure-password\",\n  \"phone\": \"5551234567\",\n  \"block\": \"A\",\n  \"flatNumber\": \"402\"\n}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"resident@example.com\",\n  \"password\": \"replace-with-a-secure-password\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "item": [
+        {
+          "name": "List service requests",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/services?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create service request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"category\": \"Plumbing\",\n  \"title\": \"Kitchen tap leak\",\n  \"description\": \"The kitchen tap is leaking under the sink.\",\n  \"priority\": \"Medium\"\n}" },
+            "url": "{{baseUrl}}/services"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Check electronics slot availability",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/bookings/availability?type=ELECTRONICS&date=2026-01-15&block=A"
+          }
+        },
+        {
+          "name": "Create electronics booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"bookingType\": \"ELECTRONICS\",\n  \"bookingDate\": \"2026-01-15\",\n  \"timeSlot\": \"09:00-12:00\",\n  \"vendorOrMoverName\": \"Example Appliance Store\",\n  \"contactPhone\": \"5551234567\",\n  \"needsServiceLift\": true,\n  \"electronicsDetails\": {\n    \"itemType\": \"AC\",\n    \"brandModel\": \"Example 1.5T\",\n    \"requiresInstallation\": true,\n    \"quantity\": 1\n  }\n}" },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "List bookings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/bookings?type=ELECTRONICS&page=1"
+          }
+        },
+        {
+          "name": "Approve booking (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"decision\": \"Approved\",\n  \"adminRemarks\": \"Approved for the requested slot.\"\n}" },
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/review"
+          }
+        },
+        {
+          "name": "Verify gate pass (staff/admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/bookings/verify-pass/{{gatePassCode}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notices",
+      "item": [
+        {
+          "name": "List notices",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notices"
+          }
+        },
+        {
+          "name": "Create notice (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Water shutdown\",\n  \"body\": \"Water service will be unavailable from 10 AM to noon.\",\n  \"category\": \"Maintenance\",\n  \"targetBlock\": \"ALL\",\n  \"pinned\": true\n}" },
+            "url": "{{baseUrl}}/notices"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/dashboard/stats"
+      }
+    }
+  ]
+}
