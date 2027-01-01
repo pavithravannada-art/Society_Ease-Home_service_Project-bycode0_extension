@@ -171,6 +171,7 @@ input:focus, select:focus, textarea:focus { border-color: #58ad86; box-shadow: 0
 .auth-intro, .auth-foot { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 0 0 22px; }
 .auth-foot { margin: 22px 0 0; text-align: center; }
 .auth-foot a { color: var(--green); font-weight: 700; }
+.auth-foot a:hover { color: var(--green-dark); text-decoration: underline; }
 .welcome-strip { align-items: center; background: linear-gradient(110deg, #123f30, #1d7653); border-radius: 16px; color: #fff; display: flex; justify-content: space-between; margin-bottom: 19px; min-height: 155px; overflow: hidden; padding: 25px 30px; position: relative; }
 .welcome-strip .eyebrow { color: #98d7b6; }
 .welcome-strip h1 { font: 700 23px Manrope, sans-serif; margin: 7px 0; }
