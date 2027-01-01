@@ -131,7 +131,7 @@ npm run build
 
 Code0 was used during development to explore the project, implement features, refine the interface, and verify changes. Specific tasks included:
 
-- Building the service-request, booking, shifting, gate-pass, and notice workflows across the API and frontend.
-- Setting up MongoDB integration and creating an idempotent seed script with sample roles and records.
-- Improving the appliance booking visuals and creating a society-themed sign-in background.
-- Fixing the Vite React setup and running the backend tests and frontend build to check the application.
+1. Implementing the home-service request, electronics booking, apartment-shifting, gate-pass, and notice workflows across the frontend and API.
+2. Connecting the backend to MongoDB and building an idempotent seed script for demo users, bookings, service requests, and notices.
+3. Improving the appliance-selection interface and creating a custom society-themed sign-in background.
+4. Fixing the Vite/React development setup and using backend tests and a frontend production build to verify changes.
